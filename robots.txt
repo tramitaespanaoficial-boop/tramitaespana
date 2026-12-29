@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tramitaespana.es/sitemap.xml
