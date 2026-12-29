@@ -1,0 +1,41 @@
+
+name: Instalar web TramitaEspaña
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Descomprimir web
+        run: |
+          if [ ! -f tramitaespana-web-inicial.zip ]; then
+            echo "No hay ZIP pendiente."
+            exit 0
+          fi
+
+          mkdir -p /tmp/tramita
+          unzip -q tramitaespana-web-inicial.zip -d /tmp/tramita
+
+          cp -a /tmp/tramita/tramitaespana-web/. .
+          rm tramitaespana-web-inicial.zip
+
+      - name: Guardar estructura completa
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Instalar estructura completa de TramitaEspaña"
+            git push
+          fi
